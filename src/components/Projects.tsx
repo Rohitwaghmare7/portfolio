@@ -46,6 +46,15 @@ const Projects = () => {
       tech: ["React.js", "Spline 3D", "GSAP", "Tailwind CSS"],
       liveUrl: "#",
       githubUrl: "#"
+    },
+    {
+      id: 5,
+      title: "Viltro Business CRM",
+      description: "An all-in-one CRM platform for service-based businesses featuring lead management, Kanban boards, automated bookings, and AI email automation. Streamlines operations from lead-to-booking to reduce manual work.",
+      image: "/Images/project-5.png",
+      tech: ["Next.js", "AI Automation", "Kanban", "Gmail API"],
+      liveUrl: "https://veltro-frontend.vercel.app/",
+      githubUrl: "#"
     }
   ];
 
