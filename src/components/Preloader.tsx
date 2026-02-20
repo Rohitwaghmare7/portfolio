@@ -7,15 +7,16 @@ interface PreloaderProps {
 
 const Preloader = ({ onComplete }: PreloaderProps) => {
   const preloaderRef = useRef<HTMLDivElement>(null);
-  const circleRef = useRef<SVGCircleElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const percentRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const tl = gsap.timeline();
 
     // Initial state
     gsap.set(textRef.current, { opacity: 0, y: 20 });
+    gsap.set(overlayRef.current, { opacity: 1 });
 
     tl.to(textRef.current, {
       opacity: 1,
@@ -23,11 +24,6 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
       duration: 1,
       ease: "power3.out"
     })
-      .to(circleRef.current, {
-        strokeDashoffset: 0,
-        duration: 2.5,
-        ease: "power2.inOut"
-      }, "-=0.5")
       .to({ value: 0 }, {
         value: 100,
         duration: 2.5,
@@ -37,13 +33,19 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
             percentRef.current.textContent = Math.round(this.targets()[0].value) + '%';
           }
         }
-      }, "-=2.5")
+      })
+      // Animate overlay opacity concurrently with the counter/progress
+      .to(overlayRef.current, {
+        opacity: 0,
+        duration: 2.5,
+        ease: "power2.inOut"
+      }, "<") // Start at the same time as the counter animation
       .to(preloaderRef.current, {
-        y: '-100%',
+        opacity: 0,
         duration: 1,
-        ease: "power3.inOut",
+        ease: "power2.inOut",
         onComplete: onComplete
-      }, "+=0.3");
+      }, "+=0.5");
 
     return () => {
       tl.kill();
@@ -51,58 +53,28 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
   }, [onComplete]);
 
   return (
-    <div ref={preloaderRef} className="fixed inset-0 z-50 flex items-center justify-center bg-background">
-      <div className="relative flex flex-col items-center">
-        {/* Animated Circle */}
-        <div className="relative w-64 h-64 mb-8">
-          <svg className="w-full h-full transform -rotate-90">
-            <circle
-              cx="128"
-              cy="128"
-              r="120"
-              stroke="currentColor"
-              strokeWidth="4"
-              fill="transparent"
-              className="text-muted/20"
-            />
-            <circle
-              ref={circleRef}
-              cx="128"
-              cy="128"
-              r="120"
-              stroke="currentColor"
-              strokeWidth="4"
-              fill="transparent"
-              className="text-primary drop-shadow-[0_0_10px_rgba(var(--primary),0.5)]"
-              strokeDasharray="754"
-              strokeDashoffset="754"
-            />
-          </svg>
+    <div ref={preloaderRef} className="fixed inset-0 z-50 flex items-center justify-center">
+      {/* Dynamic Overlay that fades out as loading progresses */}
+      <div ref={overlayRef} className="absolute inset-0 bg-white/80 backdrop-blur-sm" />
 
-          {/* Center Counter */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span ref={percentRef} className="text-4xl font-bold text-foreground">
-              0%
-            </span>
-          </div>
+      <div className="relative flex flex-col items-center z-10">
+        {/* Center Counter */}
+        <div className="mb-8">
+          <span ref={percentRef} className="text-6xl md:text-8xl font-light text-black font-coftein tracking-tighter">
+            0%
+          </span>
         </div>
 
         {/* Text Reveal */}
         <div ref={textRef} className="text-center">
-          <h1 className="text-3xl md:text-4xl font-light text-foreground mb-2 tracking-wider">
+          <h1 className="text-2xl md:text-3xl font-light text-black mb-2 tracking-wider">
             ROHIT WAGHMARE
           </h1>
-          <div className="h-1 w-24 mx-auto bg-gradient-to-r from-primary to-accent rounded-full" />
-          <p className="mt-4 text-muted-foreground uppercase tracking-[0.2em] text-sm">
+          <div className="h-0.5 w-16 mx-auto bg-black/50 rounded-full" />
+          <p className="mt-4 text-black/70 uppercase tracking-[0.3em] text-xs">
             Portfolio 2026
           </p>
         </div>
-      </div>
-
-      {/* Background Ambience */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary via-secondary to-accent opacity-50" />
-        <div className="absolute bottom-0 right-0 w-full h-2 bg-gradient-to-r from-accent via-secondary to-primary opacity-50" />
       </div>
     </div>
   );

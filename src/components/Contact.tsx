@@ -121,20 +121,20 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="py-24 px-6 relative overflow-hidden bg-black/40">
+    <section id="contact" ref={sectionRef} className="py-24 px-6 relative overflow-hidden">
       <div className="container mx-auto max-w-6xl">
         <div ref={titleRef} className="text-center mb-16">
           <h2 className="text-4xl md:text-6xl font-light text-foreground mb-6 tracking-tight">
-            Get In <span className="text-primary-glow font-semibold">Touch</span>
+            Get In <span className="text-primary font-semibold">Touch</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8" />
+          <div className="w-24 h-1 bg-gradient-primary mx-auto mb-8 rounded-full" />
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Have a project in mind or just want to explore possibilities? <br />Drop me a message and let's create something amazing.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          <div ref={formRef} className="glass p-8 rounded-3xl border border-white/10 shadow-2xl relative z-20">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start pb-24">
+          <div ref={formRef} className="bg-white/[0.02] backdrop-blur-xl p-6 md:p-8 rounded-3xl border border-white/20 shadow-xl relative z-20">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-foreground mb-2 font-medium ml-1">
@@ -147,7 +147,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-5 py-4 bg-zinc-900/50 border border-white/10 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 backdrop-blur-sm hover:bg-zinc-900/70"
+                  className="w-full px-5 py-4 bg-white/50 border border-white/20 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 backdrop-blur-sm hover:bg-white/60 shadow-inner"
                   placeholder="Your Name"
                 />
               </div>
@@ -163,7 +163,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-5 py-4 bg-zinc-900/50 border border-white/10 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 backdrop-blur-sm hover:bg-zinc-900/70"
+                  className="w-full px-5 py-4 bg-white/50 border border-white/20 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 backdrop-blur-sm hover:bg-white/60 shadow-inner"
                   placeholder="your.email@example.com"
                 />
               </div>
@@ -179,7 +179,7 @@ const Contact = () => {
                   onChange={handleInputChange}
                   required
                   rows={6}
-                  className="w-full px-5 py-4 bg-zinc-900/50 border border-white/10 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 resize-none backdrop-blur-sm hover:bg-zinc-900/70"
+                  className="w-full px-5 py-4 bg-white/50 border border-white/20 rounded-xl text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-300 resize-none backdrop-blur-sm hover:bg-white/60 shadow-inner"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -187,7 +187,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`group w-full inline-flex items-center justify-center gap-3 px-8 py-5 bg-gradient-primary text-primary-foreground rounded-xl font-bold text-lg transition-all duration-300 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-glow-primary hover:scale-[1.02]'}`}
+                className={`group w-full inline-flex items-center justify-center gap-3 px-8 py-5 bg-primary text-primary-foreground rounded-xl font-bold text-lg transition-all duration-300 ${isSubmitting ? 'opacity-70 cursor-not-allowed' : 'hover:shadow-lg hover:shadow-primary/25 hover:scale-[1.02]'}`}
               >
                 {isSubmitting ? (
                   <span>Sending...</span>
@@ -206,7 +206,7 @@ const Contact = () => {
           <div ref={infoRef} className="space-y-10 lg:pl-12 pt-10">
             <div>
               <h3 className="text-3xl font-light text-foreground mb-6">
-                Let's <span className="text-primary-glow font-semibold">Connect</span>
+                Let's <span className="text-primary font-semibold">Connect</span>
               </h3>
               <p className="text-muted-foreground leading-relaxed text-lg mb-8">
                 I'm currently accessible for freelance work and open to full-time opportunities.
@@ -215,33 +215,33 @@ const Contact = () => {
             </div>
 
             <div className="space-y-6">
-              <a href="mailto:rohit98waghmare@gmail.com" className="flex items-center gap-6 p-6 glass rounded-2xl border border-white/5 hover:border-primary/30 hover:shadow-glow-primary transition-all duration-300 group">
-                <div className="w-14 h-14 bg-gradient-primary rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <Envelope size={28} className="text-primary-foreground" />
+              <a href="mailto:rohit98waghmare@gmail.com" className="flex items-center gap-4 md:gap-6 p-5 md:p-6 bg-white/[0.02] backdrop-blur-md rounded-2xl border border-white/10 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 group">
+                <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-primary/20">
+                  <Envelope size={28} className="text-primary" />
                 </div>
                 <div>
                   <p className="text-foreground font-semibold text-lg">Email</p>
-                  <p className="text-muted-foreground group-hover:text-primary-glow transition-colors">rohit98waghmare@gmail.com</p>
+                  <p className="text-muted-foreground group-hover:text-primary transition-colors">rohit98waghmare@gmail.com</p>
                 </div>
               </a>
 
-              <div className="flex items-center gap-6 p-6 glass rounded-2xl border border-white/5 hover:border-secondary/30 hover:shadow-glow-secondary transition-all duration-300 group">
-                <div className="w-14 h-14 bg-gradient-secondary rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <div className="flex items-center gap-4 md:gap-6 p-5 md:p-6 bg-white/[0.02] backdrop-blur-md rounded-2xl border border-white/10 hover:border-secondary/30 hover:shadow-lg hover:shadow-secondary/5 transition-all duration-300 group">
+                <div className="w-14 h-14 bg-secondary/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-secondary/30">
                   <Phone size={28} className="text-secondary-foreground" />
                 </div>
                 <div>
                   <p className="text-foreground font-semibold text-lg">Phone</p>
-                  <p className="text-muted-foreground group-hover:text-secondary-glow transition-colors">+91 9146585763</p>
+                  <p className="text-muted-foreground group-hover:text-secondary-foreground transition-colors">+91 9146585763</p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-6 p-6 glass rounded-2xl border border-white/5 hover:border-accent/30 hover:shadow-glow-accent transition-all duration-300 group">
-                <div className="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+              <div className="flex items-center gap-4 md:gap-6 p-5 md:p-6 bg-white/[0.02] backdrop-blur-md rounded-2xl border border-white/10 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300 group">
+                <div className="w-14 h-14 bg-accent/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-accent/30">
                   <MapPin size={28} className="text-foreground" />
                 </div>
                 <div>
                   <p className="text-foreground font-semibold text-lg">Location</p>
-                  <p className="text-muted-foreground group-hover:text-accent-glow transition-colors">Pune, Maharashtra</p>
+                  <p className="text-muted-foreground group-hover:text-accent-foreground transition-colors">Pune, Maharashtra</p>
                 </div>
               </div>
             </div>
@@ -249,11 +249,11 @@ const Contact = () => {
             <div>
               <h4 className="text-xl font-medium text-foreground mb-6">Follow Me</h4>
               <div className="flex gap-4">
-                <a href="https://github.com/Rohitwaghmare7" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-zinc-900 border border-white/10 rounded-xl flex items-center justify-center hover:bg-black hover:border-primary/50 hover:shadow-glow-primary transition-all duration-300 hover:scale-110 group">
+                <a href="https://github.com/Rohitwaghmare7" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center hover:bg-white/10 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 hover:scale-110 group">
                   <GithubLogo size={28} className="text-foreground group-hover:text-primary transition-colors" />
                 </a>
-                <a href="https://www.linkedin.com/in/rohitwaghmare7/" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-zinc-900 border border-white/10 rounded-xl flex items-center justify-center hover:bg-[#0077b5] hover:border-[#0077b5] hover:shadow-[0_0_20px_rgba(0,119,181,0.5)] transition-all duration-300 hover:scale-110 group">
-                  <LinkedinLogo size={28} className="text-foreground group-hover:text-white transition-colors" />
+                <a href="https://www.linkedin.com/in/rohitwaghmare7/" target="_blank" rel="noopener noreferrer" className="w-14 h-14 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-lg hover:shadow-[#0077b5]/10 transition-all duration-300 hover:scale-110 group">
+                  <LinkedinLogo size={28} className="text-foreground group-hover:text-[#0077b5] transition-colors" />
                 </a>
               </div>
             </div>
@@ -261,8 +261,8 @@ const Contact = () => {
         </div>
       </div>
 
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] -translate-x-1/2 translate-y-1/2 pointer-events-none" />
     </section>
   );
 };

@@ -56,7 +56,7 @@ const Footer = () => {
   };
 
   return (
-    <footer ref={footerRef} className="relative py-16 px-6 border-t border-border/30 overflow-hidden">
+    <footer ref={footerRef} className="relative py-16 px-6 border-t border-white/20 bg-white/[0.02] backdrop-blur-xl overflow-hidden">
       <div ref={particlesRef} className="absolute inset-0 pointer-events-none opacity-30">
         <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-primary rounded-full blur-sm" />
         <div className="absolute top-1/3 right-1/3 w-1 h-1 bg-secondary rounded-full blur-sm" />

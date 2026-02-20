@@ -78,23 +78,28 @@ const Navigation = () => {
 
   return (
     <>
-      <nav ref={navRef} className="fixed top-0 left-0 right-0 z-40 glass border-b border-white/10">
+      <nav ref={navRef} className="fixed top-0 left-0 right-0 z-40 bg-white/[0.02] backdrop-blur-md border-b border-white/10 shadow-sm shadow-black/5">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div ref={logoRef}>
-              <h2 className="text-2xl font-bold text-primary-glow cursor-pointer">
+              <h2 className="text-2xl font-bold text-primary cursor-pointer">
                 Rohit Waghmare
               </h2>
             </div>
 
             <div ref={menuRef} className="hidden md:flex items-center space-x-8">
               {navItems.map((item) => (
-                <button key={item.id} onClick={() => scrollToSection(item.id)} className="text-foreground/80 hover:text-primary-glow transition-colors duration-300 font-light">
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className="relative group text-foreground hover:text-primary transition-colors duration-300 font-medium py-1"
+                >
                   {item.name}
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 </button>
               ))}
 
-              <button onClick={() => scrollToSection('contact')} className="px-6 py-2 bg-gradient-primary text-primary-foreground rounded-lg hover:shadow-glow-primary transition-all duration-300 hover:scale-105">
+              <button onClick={() => scrollToSection('contact')} className="px-6 py-2 bg-primary text-primary-foreground rounded-lg hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 hover:scale-105">
                 Hire Me
               </button>
             </div>
@@ -107,8 +112,8 @@ const Navigation = () => {
       </nav>
 
       <div ref={mobileMenuRef} className="fixed top-0 right-0 w-full h-full bg-background/95 backdrop-blur-lg z-50 transform translate-x-full md:hidden">
-        <div className="flex items-center justify-between p-6 border-b border-white/10">
-          <h2 className="text-2xl font-light text-primary-glow">Portfolio</h2>
+        <div className="flex items-center justify-between p-6 border-b border-black/5">
+          <h2 className="text-2xl font-bold text-primary">Portfolio</h2>
           <button onClick={() => setIsOpen(false)} className="text-foreground p-2">
             <X size={24} />
           </button>
@@ -116,12 +121,12 @@ const Navigation = () => {
 
         <div className="flex flex-col space-y-6 p-6 mt-8">
           {navItems.map((item) => (
-            <button key={item.id} onClick={() => scrollToSection(item.id)} className="menu-item text-left text-xl text-foreground/80 hover:text-primary-glow transition-colors duration-300">
+            <button key={item.id} onClick={() => scrollToSection(item.id)} className="menu-item text-left text-xl text-foreground hover:text-primary transition-colors duration-300 font-medium">
               {item.name}
             </button>
           ))}
 
-          <button onClick={() => scrollToSection('contact')} className="menu-item px-6 py-3 bg-gradient-primary text-primary-foreground rounded-lg hover:shadow-glow-primary transition-all duration-300 text-center mt-8">
+          <button onClick={() => scrollToSection('contact')} className="menu-item px-6 py-3 bg-primary text-primary-foreground rounded-lg hover:shadow-lg hover:shadow-primary/20 transition-all duration-300 text-center mt-8">
             Hire Me
           </button>
         </div>

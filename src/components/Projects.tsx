@@ -79,13 +79,13 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" ref={sectionRef} className="py-24 px-6 relative overflow-hidden bg-black/40">
+    <section id="projects" ref={sectionRef} className="py-24 px-6 relative overflow-hidden">
       <div className="container mx-auto max-w-7xl">
         <div ref={titleRef} className="text-center mb-20">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-            Featured <span className="text-primary">Projects</span>
+          <h2 className="text-4xl md:text-6xl font-light text-foreground mb-6 tracking-tight">
+            Featured <span className="text-primary font-semibold">Projects</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto mb-8" />
+          <div className="w-24 h-1 bg-gradient-primary mx-auto mb-8 rounded-full" />
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Exploring the intersection of AI, robust backend systems, and immersive frontend experiences.
           </p>
@@ -93,11 +93,11 @@ const Projects = () => {
 
         <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {projects.map((project) => (
-            <div key={project.id} className="group relative rounded-2xl overflow-hidden bg-zinc-900/90 border border-white/10 hover:border-primary/50 transition-all duration-500 hover:shadow-[0_0_30px_rgba(var(--primary),0.2)] hover:-translate-y-2">
+            <div key={project.id} className="group relative rounded-2xl overflow-hidden bg-white/[0.02] backdrop-blur-md border border-white/10 hover:border-primary/30 transition-all duration-500 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-2">
 
               {/* Image Container */}
               <div className="relative h-64 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-500" />
                 <img
                   src={project.image}
                   alt={project.title}
@@ -105,12 +105,12 @@ const Projects = () => {
                 />
 
                 {/* Overlay Links */}
-                <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-[2px] bg-black/20">
+                <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-[2px] bg-black/10">
                   <a
                     href={project.liveUrl}
                     target={project.liveUrl === '#' ? '_self' : '_blank'}
                     rel={project.liveUrl === '#' ? '' : 'noopener noreferrer'}
-                    className="p-3 bg-white/10 hover:bg-primary text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 border border-white/10"
+                    className="p-3 bg-white/80 hover:bg-primary text-foreground hover:text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 shadow-sm"
                   >
                     <Globe size={24} />
                   </a>
@@ -118,7 +118,7 @@ const Projects = () => {
                     href={project.githubUrl}
                     target={project.githubUrl === '#' ? '_self' : '_blank'}
                     rel={project.githubUrl === '#' ? '' : 'noopener noreferrer'}
-                    className="p-3 bg-white/10 hover:bg-secondary text-white rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 border border-white/10"
+                    className="p-3 bg-white/80 hover:bg-secondary text-foreground hover:text-secondary-foreground rounded-full backdrop-blur-md transition-all duration-300 hover:scale-110 shadow-sm"
                   >
                     <GithubLogo size={24} />
                   </a>
@@ -127,7 +127,7 @@ const Projects = () => {
 
               {/* Content */}
               <div className="p-8 relative z-20">
-                <h3 className="text-2xl font-bold text-foreground mb-3 leading-tight group-hover:text-primary-glow transition-colors">
+                <h3 className="text-2xl font-bold text-foreground mb-3 leading-tight group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
 
@@ -137,7 +137,7 @@ const Projects = () => {
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.tech.map((tech) => (
-                    <span key={tech} className="px-3 py-1 text-xs font-medium text-primary-glow bg-primary/5 border border-primary/10 rounded-full">
+                    <span key={tech} className="px-3 py-1 text-xs font-medium text-primary bg-primary/5 border border-primary/10 rounded-full">
                       {tech}
                     </span>
                   ))}
@@ -159,8 +159,8 @@ const Projects = () => {
       </div>
 
       {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/2" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[120px] pointer-events-none translate-y-1/2 -translate-x-1/3" />
     </section>
   );
 };

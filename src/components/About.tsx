@@ -12,19 +12,29 @@ const About = () => {
   const skillsRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState('Experience');
 
-  const skills = [
-    { icon: Globe, name: 'HTML5/CSS3', level: 95 },
-    { icon: Code, name: 'JavaScript', level: 90 },
-    { icon: Code, name: 'React/Redux', level: 95 },
-    { icon: Lightning, name: 'Tailwind CSS', level: 91 },
-    { icon: Cube, name: 'Bootstrap', level: 91 },
-    { icon: Rocket, name: 'Next.js', level: 85 },
-    { icon: Heart, name: 'UI/UX Design', level: 87 },
-    { icon: Terminal, name: 'Node.js/Express.js', level: 87 },
-    { icon: Database, name: 'MongoDB', level: 87 },
-    { icon: Database, name: 'PostgreSQL', level: 87 },
-    { icon: GitBranch, name: 'Git', level: 89 },
-    { icon: Cube, name: 'GitHub', level: 83 },
+  /* Defined skill rows for marquee effect */
+  const skillRows = [
+    [
+      'JavaScript (ES6+)', 'HTML5', 'CSS3', 'React.js', 'Node.js', 'Express.js', 'MERN Stack', 'REST APIs',
+      'Frontend–Backend Integration', 'Component-Based Architecture', 'State Management', 'Responsive Web Design',
+      'Dynamic UI Development', 'Dashboard Development', 'Workflow Builder Development'
+    ],
+    [
+      'Flutter', 'Dart', 'Cross-Platform App Development', 'MongoDB', 'SQL', 'Supabase', 'Database Design',
+      'Schema Design', 'Database Management', 'Data Modeling', 'Structured Data Generation', 'OCR Integration',
+      'PDF Data Extraction', 'Data Annotation Systems'
+    ],
+    [
+      'AI API Integration', 'Machine Learning API Integration', 'Prompt Engineering', 'Conversational AI',
+      'Multi-Agent AI Systems', 'AI Workflow Design', 'AI Voice Agent Development', 'Speech Synthesis (Text-to-Speech)',
+      'ElevenLabs API Integration', 'AI Video Generation', 'Lip-Sync & Animation API Integration', 'Automation Systems Development'
+    ],
+    [
+      'RPA', 'Workflow Automation', 'Business Process Automation', 'Authentication & Authorization',
+      'Scheduling Systems', 'Task Assignment Systems', 'Object Relationship Modeling', 'Constraint-Based System Design',
+      'Traceability Systems', 'SaaS Platform Development', 'System Architecture Design', 'AWS', 'Vercel',
+      'Git', 'GitHub', 'CI/CD Basics', 'Figma', 'UI/UX Design', 'Project Management'
+    ]
   ];
 
   useEffect(() => {
@@ -93,10 +103,10 @@ const About = () => {
             </div>
           </div>
 
-          <div ref={contentRef} className="space-y-6">
+          <div ref={contentRef} className="space-y-6 bg-white/[0.02] backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-white/10 shadow-sm shadow-black/5">
             <div>
               <h2 className="text-4xl md:text-5xl font-light text-foreground mb-4">
-                About <span className="text-primary-glow">Me</span>
+                About <span className="text-primary font-semibold">Me</span>
               </h2>
               <div className="w-20 h-1 bg-gradient-primary rounded-full mb-6" />
             </div>
@@ -110,13 +120,13 @@ const About = () => {
             </p>
 
             <div className="flex flex-wrap gap-4 pt-4">
-              <div className="glass px-4 py-2 rounded-lg">
-                <span className="text-primary-glow font-medium">1.5+</span>
-                <span className="text-muted-foreground ml-1">Years Experience</span>
+              <div className="bg-white/50 backdrop-blur-md px-4 py-2 rounded-lg border border-white/20 shadow-sm">
+                <span className="text-primary font-bold">1.5+</span>
+                <span className="text-foreground/80 font-medium ml-1">Years Experience</span>
               </div>
-              <div className="glass px-4 py-2 rounded-lg">
-                <span className="text-secondary-glow font-medium">5+</span>
-                <span className="text-muted-foreground ml-1">Projects Completed</span>
+              <div className="bg-white/50 backdrop-blur-md px-4 py-2 rounded-lg border border-white/20 shadow-sm">
+                <span className="text-primary font-bold">5+</span>
+                <span className="text-foreground/80 font-medium ml-1">Projects Completed</span>
               </div>
             </div>
           </div>
@@ -125,7 +135,7 @@ const About = () => {
         <div className="mt-20">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-light text-foreground mb-6">
-              My <span className="text-primary-glow">Journey</span>
+              My <span className="text-primary font-semibold">Journey</span>
             </h3>
 
             <div className="flex flex-wrap justify-center gap-4">
@@ -134,8 +144,8 @@ const About = () => {
                   key={tab}
                   onClick={() => setActiveTab(tab)}
                   className={`px-6 py-2 rounded-full border transition-all duration-300 ${activeTab === tab
-                    ? 'bg-primary text-primary-foreground border-primary shadow-glow-primary'
-                    : 'bg-transparent text-muted-foreground border-muted hover:border-primary/50 hover:text-foreground'
+                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/25'
+                    : 'bg-white/[0.02] backdrop-blur-md text-foreground/70 border-white/10 hover:bg-white/10 hover:text-foreground hover:border-white/20'
                     }`}
                 >
                   {tab}
@@ -145,95 +155,100 @@ const About = () => {
           </div>
 
           <div className="min-h-[400px]">
-            {activeTab === 'Skills' && (
-              <div ref={skillsRef} className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                {skills.map((skill) => (
-                  <div key={skill.name} className="glass p-6 cursor-pointer rounded-xl hover:shadow-glow-primary transition-all duration-300 hover:scale-105 group">
-                    <div className="flex flex-col items-center text-center space-y-3">
-                      <div className="w-12 h-12 bg-gradient-primary rounded-lg flex items-center justify-center group-hover:animate-bounce">
-                        <skill.icon size={24} className="text-primary-foreground" />
-                      </div>
-                      <h4 className="text-lg font-medium text-foreground">{skill.name}</h4>
-                      <div className="w-full bg-muted rounded-full h-2">
-                        <div className="bg-gradient-primary h-2 rounded-full transition-all duration-1000" style={{ width: `${skill.level}%` }} />
-                      </div>
-                      <span className="text-primary-glow font-medium">{skill.level}%</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+            <div ref={skillsRef} className={`space-y-8 py-8 ${activeTab === 'Skills' ? '' : 'hidden'}`}>
+              {skillRows.map((row, index) => (
+                <div key={index} className="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_100px,_black_calc(100%-100px),transparent_100%)]">
+                  <ul className={`flex items-center justify-center md:justify-start [&_li]:mx-2 [&_img]:max-w-none ${index === 0 ? 'animate-marquee' : index === 1 ? 'animate-marquee-reverse' : index === 2 ? 'animate-marquee-slow' : 'animate-marquee-reverse-slow'}`}>
+                    {row.map((skill, i) => (
+                      <li key={i} className="bg-white/[0.02] backdrop-blur-md border border-white/10 px-6 py-2 rounded-full text-foreground/70 whitespace-nowrap">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className={`flex items-center justify-center md:justify-start [&_li]:mx-2 [&_img]:max-w-none ${index === 0 ? 'animate-marquee' : index === 1 ? 'animate-marquee-reverse' : index === 2 ? 'animate-marquee-slow' : 'animate-marquee-reverse-slow'}`} aria-hidden="true">
+                    {row.map((skill, i) => (
+                      <li key={i} className="bg-white/[0.02] backdrop-blur-md border border-white/10 px-6 py-2 rounded-full text-foreground/70 whitespace-nowrap">
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
 
-            {activeTab === 'Experience' && (
-              <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 max-w-4xl mx-auto">
-                <div className="glass p-8 rounded-2xl border-l-4 border-l-primary hover:shadow-glow-primary transition-all duration-300">
-                  <h4 className="text-2xl font-semibold text-foreground mb-2">AI Video Generation Project</h4>
-                  <p className="text-primary-glow mb-4">Frontend Developer | ElevenLabs & Custom APIs</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Focused on the frontend development of an AI-powered video generation application. Enabled users to generate videos by providing a script, selecting a voice, and customizing characters. Integrated ElevenLabs voice APIs for realistic speech and CustomBuild APIs for lip-sync animation, resulting in fully immersive AI-generated videos.
-                  </p>
+            <div className={`space-y-8 max-w-4xl mx-auto ${activeTab === 'Experience' ? '' : 'hidden'}`}>
+              <div className="bg-white/[0.02] backdrop-blur-sm p-8 rounded-2xl border-l-4 border-l-primary border-y border-r border-white/10 shadow-sm shadow-black/5 hover:shadow-md transition-all duration-300">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-2">
+                  <div>
+                    <h4 className="text-2xl font-semibold text-foreground">Software Developer</h4>
+                    <p className="text-primary font-medium text-lg">Blackcoffer</p>
+                  </div>
+                  <div className="text-left md:text-right">
+                    <span className="block text-foreground/80 font-medium">Jul 2024 – Present</span>
+                    <span className="block text-sm text-foreground/60">Pune, India</span>
+                  </div>
                 </div>
 
-                <div className="glass p-8 rounded-2xl border-l-4 border-l-secondary hover:shadow-glow-secondary transition-all duration-300">
-                  <h4 className="text-2xl font-semibold text-foreground mb-2">Sensatecs - Healthcare Platform</h4>
-                  <p className="text-secondary-glow mb-4">Full Stack Developer & Project Coordinator</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Built a data collection and annotation platform for processing patient health reports. The system allows admins to upload PDFs, assign tasks to experts, and generate OCR output. I contributed to both frontend and backend, handled API integrations, and coordinated tasks across the team.
-                  </p>
-                </div>
+                <ul className="space-y-2 mt-4">
+                  {[
+                    "Developed AI-powered web applications",
+                    "Built frontend features for AI video generation platform",
+                    "Integrated ElevenLabs Voice APIs for speech synthesis",
+                    "Worked with custom animation / lip-sync APIs",
+                    "Built AI voice agent generation platform (Retail AI)",
+                    "Designed multi-agent workflow systems",
+                    "Implemented scheduling and phone number management systems",
+                    "Contributed to frontend, backend, and API integrations",
+                    "Collaborated with backend and AI teams",
+                    "Managed client communication (WeProject platform)"
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start text-foreground/80 leading-relaxed">
+                      <span className="mr-3 mt-1.5 w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-                <div className="glass p-8 rounded-2xl border-l-4 border-l-accent hover:shadow-glow-accent transition-all duration-300">
-                  <h4 className="text-2xl font-semibold text-foreground mb-2">WeProject - Management Platform</h4>
-                  <p className="text-accent-glow mb-4">Frontend & Backend Integration</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Developed an advanced project management platform featuring 90+ classes including objects, constraints, traceability, and relationships with advanced visualization. Managed frontend-backend integration and handled client communication.
-                  </p>
+            <div className={`max-w-3xl mx-auto ${activeTab === 'Education' ? '' : 'hidden'}`}>
+              <div className="bg-white/[0.02] backdrop-blur-sm p-8 rounded-2xl text-center border border-white/10 shadow-sm shadow-black/5 hover:shadow-md transition-all duration-300">
+                <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                  <Rocket size={32} className="text-white" />
+                </div>
+                <h4 className="text-2xl font-semibold text-foreground mb-2">Bachelor of Technology (B.Tech)</h4>
+                <p className="text-xl text-foreground/80 mb-2">Computer Science and Engineering</p>
+                <p className="text-primary font-medium mb-4">Marathwada Institute of Technology, Aurangabad</p>
+                <p className="text-foreground/60 mb-2">Jul 2020 - Jul 2024</p>
+                <div className="inline-block px-4 py-1 bg-primary/10 rounded-full border border-primary/20 text-primary font-bold">
+                  CGPA: 8.3
                 </div>
               </div>
-            )}
+            </div>
 
-            {activeTab === 'Education' && (
-              <div className="max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <div className="glass p-8 rounded-2xl text-center hover:shadow-glow-primary transition-all duration-300">
-                  <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                    <Rocket size={32} className="text-primary-foreground" />
+            <div className={`grid md:grid-cols-2 gap-6 max-w-4xl mx-auto ${activeTab === 'Achievements' ? '' : 'hidden'}`}>
+              <a href="https://github.com/Rohitwaghmare7/swastha" target="_blank" rel="noreferrer" className="bg-white/[0.02] backdrop-blur-sm p-8 rounded-2xl border border-white/10 shadow-sm shadow-black/5 hover:bg-primary/5 transition-all duration-300 group cursor-pointer block">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="p-3 bg-gradient-primary rounded-lg shadow-sm">
+                    <Lightning size={24} className="text-white" />
                   </div>
-                  <h4 className="text-2xl font-semibold text-foreground mb-2">Bachelor of Technology (B.Tech)</h4>
-                  <p className="text-xl text-foreground/80 mb-2">Computer Science and Engineering</p>
-                  <p className="text-primary-glow mb-4">Marathwada Institute of Technology, Aurangabad</p>
-                  <p className="text-muted-foreground mb-2">Jul 2020 - Jul 2024</p>
-                  <div className="inline-block px-4 py-1 bg-primary/10 rounded-full border border-primary/20 text-primary-glow font-bold">
-                    CGPA: 8.3
-                  </div>
+                  <ArrowUpRight size={24} className="text-foreground/40 group-hover:text-primary transition-colors" />
                 </div>
-              </div>
-            )}
+                <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">SIH 2022 Finalist</h4>
+                <p className="text-foreground/70">Presented "Swastha" in Grand Finale at Presidency University, Bangalore.</p>
+              </a>
 
-            {activeTab === 'Achievements' && (
-              <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
-                <a href="https://github.com/Rohitwaghmare7/swastha" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl hover:bg-primary/5 transition-all duration-300 group cursor-pointer block">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="p-3 bg-gradient-primary rounded-lg">
-                      <Lightning size={24} className="text-primary-foreground" />
-                    </div>
-                    <ArrowUpRight size={24} className="text-muted-foreground group-hover:text-primary transition-colors" />
+              <a href="https://github.com/Rohitwaghmare7/swastha" target="_blank" rel="noreferrer" className="bg-white/[0.02] backdrop-blur-sm p-8 rounded-2xl border border-white/10 shadow-sm shadow-black/5 hover:bg-white/10 transition-all duration-300 group cursor-pointer block">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="p-3 bg-gradient-secondary rounded-lg shadow-sm">
+                    <Code size={24} className="text-secondary-foreground" />
                   </div>
-                  <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary-glow transition-colors">SIH 2022 Finalist</h4>
-                  <p className="text-muted-foreground">Presented "Swastha" in Grand Finale at Presidency University, Bangalore.</p>
-                </a>
-
-                <a href="https://github.com/Rohitwaghmare7/swastha" target="_blank" rel="noreferrer" className="glass p-8 rounded-2xl hover:bg-secondary/5 transition-all duration-300 group cursor-pointer block">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="p-3 bg-gradient-secondary rounded-lg">
-                      <Code size={24} className="text-secondary-foreground" />
-                    </div>
-                    <ArrowUpRight size={24} className="text-muted-foreground group-hover:text-secondary transition-colors" />
-                  </div>
-                  <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-secondary-glow transition-colors">GFG Hackathon 2023</h4>
-                  <p className="text-muted-foreground">Presented project in regional round at PCCOE, Pune, Maharashtra.</p>
-                </a>
-              </div>
-            )}
+                  <ArrowUpRight size={24} className="text-foreground/40 group-hover:text-secondary-foreground transition-colors" />
+                </div>
+                <h4 className="text-xl font-bold text-foreground mb-2 group-hover:text-secondary-foreground transition-colors">GFG Hackathon 2023</h4>
+                <p className="text-foreground/70">Presented project in regional round at PCCOE, Pune, Maharashtra.</p>
+              </a>
+            </div>
           </div>
         </div>
       </div>

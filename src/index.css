@@ -1,58 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@font-face {
+  font-family: 'Coftein';
+  src: url('/fonts/Coftein-Regular.woff2') format('woff2'),
+    url('/fonts/Coftein-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    /* Pure Black */
-    --foreground: 300 35% 95%;
-    /* Very light Lilac/White */
+    /* Base Colors - Light Mode / Wholesome Nature */
+    --background: 210 20% 98%;
+    /* Soft Foggy White */
+    --foreground: 220 20% 15%;
+    /* Dark Charcoal - High Contrast Text */
 
-    --primary: 270 50% 50%;
-    /* Royal Amethyst */
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 270 100% 65%;
-    /* Lighter Amethyst */
+    /* Primary - Deep Forest Green */
+    --primary: 150 20% 30%;
+    /* Deep Forest Green */
+    --primary-foreground: 0 0% 98%;
+    /* Off-white text on primary */
+    --primary-glow: 150 30% 85%;
+    /* Soft Green Glow/Highlight */
 
-    --secondary: 308 22% 55%;
-    /* Soft Violet */
-    --secondary-foreground: 0 0% 100%;
-    --secondary-glow: 308 30% 65%;
+    /* Secondary - Soft Sage */
+    --secondary: 150 10% 90%;
+    /* Very Light Sage/Grey */
+    --secondary-foreground: 150 20% 20%;
+    /* Dark Green text on secondary */
+    --secondary-glow: 150 20% 95%;
 
-    --accent: 300 35% 84%;
-    /* Lilac Mist */
-    --accent-foreground: 267 46% 19%;
-    /* Midnight Plum text */
-    --accent-glow: 300 50% 90%;
+    /* Accents & Muted */
+    --accent: 35 30% 90%;
+    /* Warm Sand/Beige for warmth */
+    --accent-foreground: 220 20% 15%;
+    --accent-glow: 35 40% 95%;
 
-    --muted: 267 46% 10%;
-    /* Very dark Plum */
-    --muted-foreground: 308 20% 65%;
-    --border: 270 30% 20%;
-    --input: 267 46% 15%;
-    --ring: 270 50% 60%;
+    --muted: 210 20% 90%;
+    /* Light Cool Grey */
+    --muted-foreground: 210 10% 40%;
+    /* Medium Grey Text */
 
-    --card: 267 40% 5%;
-    /* Deepest Plum/Black */
-    --card-foreground: 300 35% 95%;
-    --glass: 267 40% 5%;
+    --border: 210 20% 85%;
+    /* Light Grey Border */
+    --input: 0 0% 100%;
+    /* White Input Background */
+    --ring: 150 20% 30%;
+    /* Focus Ring matches Primary */
+
+    /* Cards & Glass */
+    --card: 0 0% 100%;
+    /* Pure White Cards */
+    --card-foreground: 220 20% 15%;
+    --glass: 0 0% 100%;
+    /* White Glass */
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    /* Gradients - Subtle & Clean */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(150 20% 40%));
     --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
-    --gradient-background: linear-gradient(135deg, hsl(0 0% 0%), hsl(267 46% 5%));
-    --gradient-glass: linear-gradient(135deg, hsl(267 46% 10% / 0.1), hsl(267 46% 15% / 0.1));
+    --gradient-background: linear-gradient(to bottom, hsl(210 20% 98%), hsl(35 20% 98%));
+    /* Subtle Fog-to-Warmth */
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.3));
 
-    --shadow-neon: 0 0 20px hsl(var(--primary) / 0.3);
-    --shadow-cyan: 0 0 20px hsl(var(--secondary) / 0.3);
-    --shadow-glass: 0 8px 32px hsl(0 0% 0% / 0.5);
-    --glow-primary: 0 0 40px hsl(var(--primary) / 0.4);
-    --glow-secondary: 0 0 40px hsl(var(--secondary) / 0.4);
+    /* Shadows - Clean & Soft */
+    --shadow-neon: 0 4px 12px rgba(0, 0, 0, 0.05);
+    /* Replaced neon with soft shadow */
+    --shadow-cyan: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-glass: 0 8px 30px rgba(0, 0, 0, 0.04);
+
+    /* Glows - Subtle instead of neon */
+    --glow-primary: 0 0 20px rgba(var(--primary), 0.1);
+    --glow-secondary: 0 0 20px rgba(var(--secondary), 0.1);
 
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
@@ -78,9 +105,9 @@
   }
 
   .glass {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
     box-shadow: var(--shadow-glass);
   }
 
@@ -113,17 +140,50 @@
   }
 
   @keyframes pulseGlow {
+    to {
+      filter: drop-shadow(0 0 8px rgba(var(--primary), 0.4));
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  .animate-marquee-reverse {
+    animation: marquee-reverse 40s linear infinite;
+  }
+
+  .animate-marquee-slow {
+    animation: marquee 50s linear infinite;
+  }
+
+  .animate-marquee-reverse-slow {
+    animation: marquee-reverse 50s linear infinite;
+  }
+
+  @keyframes marquee {
     from {
-      filter: drop-shadow(0 0 5px hsl(var(--primary)));
+      transform: translateX(0);
     }
 
     to {
-      filter: drop-shadow(0 0 20px hsl(var(--primary)));
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-reverse {
+    from {
+      transform: translateX(-50%);
+    }
+
+    to {
+      transform: translateX(0);
     }
   }
 
   .text-glow {
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+    /* text-shadow: 0 0 10px hsl(var(--primary) / 0.5); - Removed for legibility in light mode */
+    text-shadow: none;
   }
 
   ::-webkit-scrollbar {
@@ -140,7 +200,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary-glow));
+    background: hsl(var(--primary) / 0.8);
   }
 
   .blur-in {
